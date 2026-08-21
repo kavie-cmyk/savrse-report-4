@@ -1,0 +1,842 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kế hoạch kinh doanh BU Savrse</title>
+<style>*{margin:0;padding:0}img{max-width:100%}</style>
+</head>
+<body>
+<title>Kế hoạch kinh doanh BU Savrse</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&family=Be+Vietnam+Pro:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+<style>
+:root{
+  --bg:#F2F4F6; --surface:#FFFFFF; --surface-2:#F7F9FA; --sunken:#EAEEF1;
+  --line:#D8DEE4; --line-strong:#BAC4CD;
+  --ink:#101720; --ink-2:#3D4956; --ink-3:#6B7787;
+  --med:#2563A8; --med-soft:#E8F0F9; --med-line:#B9D2EA;
+  --game:#B0721E; --game-soft:#FAF1E2; --game-line:#E6CFA5;
+  --stop:#AC3227; --stop-soft:#FBECEA;
+  --ok:#1E7A57; --ok-soft:#E6F4EE;
+  --hold:#6E7787; --hold-soft:#EDEFF2;
+  --rail:#C6CFD8;
+  --shadow:0 1px 2px rgba(16,23,32,.05);
+  --sans:"Be Vietnam Pro",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --serif:"Source Serif 4",Georgia,"Times New Roman",serif;
+  --mono:"IBM Plex Mono",ui-monospace,"SFMono-Regular",Menlo,monospace;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#0E1218; --surface:#151B23; --surface-2:#1A222B; --sunken:#11171E;
+    --line:#28313C; --line-strong:#3A4653;
+    --ink:#E8EDF2; --ink-2:#B4C0CC; --ink-3:#8593A2;
+    --med:#5C93D6; --med-soft:#16273B; --med-line:#2E4966;
+    --game:#B98338; --game-soft:#2A2117; --game-line:#54401F;
+    --stop:#E0796C; --stop-soft:#2E1A18;
+    --ok:#4FB894; --ok-soft:#132A23;
+    --hold:#8A94A3; --hold-soft:#1C232B;
+    --rail:#38434F;
+    --shadow:0 1px 2px rgba(0,0,0,.4);
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0E1218; --surface:#151B23; --surface-2:#1A222B; --sunken:#11171E;
+  --line:#28313C; --line-strong:#3A4653;
+  --ink:#E8EDF2; --ink-2:#B4C0CC; --ink-3:#8593A2;
+  --med:#5C93D6; --med-soft:#16273B; --med-line:#2E4966;
+  --game:#B98338; --game-soft:#2A2117; --game-line:#54401F;
+  --stop:#E0796C; --stop-soft:#2E1A18;
+  --ok:#4FB894; --ok-soft:#132A23;
+  --hold:#8A94A3; --hold-soft:#1C232B;
+  --rail:#38434F;
+  --shadow:0 1px 2px rgba(0,0,0,.4);
+}
+
+*{box-sizing:border-box}
+body{
+  margin:0; background:var(--bg); color:var(--ink);
+  font-family:var(--sans); font-size:15.5px; line-height:1.62;
+  -webkit-font-smoothing:antialiased;
+}
+h1,h2,h3,h4{font-family:var(--serif); font-weight:600; text-wrap:balance; margin:0; line-height:1.18}
+p{margin:0}
+strong{font-weight:600}
+.wrap{max-width:1180px; margin:0 auto; padding:0 28px}
+
+/* ---------- eyebrow / mono utilities ---------- */
+.mono{font-family:var(--mono); font-variant-numeric:tabular-nums}
+.eyebrow{
+  font-family:var(--mono); font-size:11px; font-weight:600;
+  letter-spacing:.14em; text-transform:uppercase; color:var(--ink-3);
+}
+.num{font-family:var(--mono); font-variant-numeric:tabular-nums}
+
+/* ---------- masthead ---------- */
+.masthead{
+  border-bottom:1px solid var(--line);
+  background:var(--surface);
+}
+.mast-inner{padding:52px 28px 44px; max-width:1180px; margin:0 auto}
+.mast-tag{display:flex; flex-wrap:wrap; gap:10px 18px; align-items:center; margin-bottom:26px}
+.mast-tag .dot{width:5px;height:5px;border-radius:50%;background:var(--rail)}
+h1{font-size:clamp(34px,5.2vw,54px); letter-spacing:-.02em; max-width:16ch}
+.mast-sub{
+  margin-top:18px; font-size:clamp(16px,1.6vw,19px); color:var(--ink-2);
+  max-width:60ch; line-height:1.55;
+}
+.mast-sub b{color:var(--ink); font-weight:600}
+
+/* ---------- stat strip ---------- */
+.stats{
+  display:grid; grid-template-columns:repeat(4,1fr);
+  border:1px solid var(--line); border-radius:3px; overflow:hidden;
+  margin-top:38px; background:var(--surface-2);
+}
+.stat{padding:20px 22px; border-right:1px solid var(--line)}
+.stat:last-child{border-right:none}
+.stat .k{font-family:var(--mono); font-size:10.5px; letter-spacing:.12em; text-transform:uppercase; color:var(--ink-3)}
+.stat .v{
+  font-family:var(--mono); font-weight:600; font-variant-numeric:tabular-nums;
+  font-size:clamp(16px,1.8vw,22px); letter-spacing:-.015em; margin-top:8px; line-height:1.15; white-space:nowrap;
+}
+.stat .u{font-size:12.5px; color:var(--ink-3); margin-top:4px}
+.stat.neg .v{color:var(--stop)}
+.stat.zero .v{color:var(--stop)}
+.caveat{
+  margin-top:14px; font-size:12.5px; color:var(--ink-3); display:flex; gap:9px; align-items:flex-start;
+}
+.caveat .bar{width:2px; align-self:stretch; background:var(--line-strong); flex:0 0 2px; border-radius:2px}
+
+/* ---------- sections ---------- */
+section{border-bottom:1px solid var(--line)}
+.sec{
+  display:grid; grid-template-columns:76px 1fr; gap:0;
+  max-width:1180px; margin:0 auto; padding:56px 28px 60px;
+}
+.sec{min-width:0}
+.sec > *{min-width:0}
+.sec-rail{position:relative}
+.sec-rail .no{
+  font-family:var(--mono); font-size:11px; font-weight:600; letter-spacing:.1em; color:var(--ink-3);
+}
+.sec-rail::after{
+  content:""; position:absolute; left:2px; top:26px; bottom:2px; width:1px; background:var(--line);
+}
+.sec-head{margin-bottom:30px}
+.sec-head h2{font-size:clamp(23px,2.9vw,32px); letter-spacing:-.015em}
+.sec-head .lede{margin-top:11px; color:var(--ink-2); max-width:66ch; font-size:15.5px}
+
+/* ---------- track cards ---------- */
+.tracks{display:grid; grid-template-columns:1fr 1fr; gap:20px}
+.track{
+  background:var(--surface); border:1px solid var(--line); border-radius:4px;
+  box-shadow:var(--shadow); overflow:hidden; display:flex; flex-direction:column;
+}
+.track .top{padding:20px 22px 18px; border-bottom:1px solid var(--line); position:relative}
+.track .top::before{content:""; position:absolute; left:0; top:0; bottom:-1px; width:3px}
+.track.med .top::before{background:var(--med)}
+.track.game .top::before{background:var(--game)}
+.track .lbl{font-family:var(--mono); font-size:10.5px; font-weight:600; letter-spacing:.13em; text-transform:uppercase}
+.track.med .lbl{color:var(--med)}
+.track.game .lbl{color:var(--game)}
+.track h3{font-size:22px; margin-top:9px; letter-spacing:-.01em}
+.track .pitch{margin-top:10px; color:var(--ink-2); font-size:14.5px}
+.track dl{margin:0; padding:6px 22px 20px}
+.track dl div{display:grid; grid-template-columns:104px 1fr; gap:14px; padding:11px 0; border-bottom:1px dashed var(--line)}
+.track dl div:last-child{border-bottom:none}
+.track dt{font-family:var(--mono); font-size:10.5px; letter-spacing:.09em; text-transform:uppercase; color:var(--ink-3); padding-top:3px}
+.track dd{margin:0; font-size:14.5px; color:var(--ink)}
+.pill{
+  display:inline-flex; align-items:center; gap:6px; font-family:var(--mono);
+  font-size:10.5px; font-weight:600; letter-spacing:.07em; text-transform:uppercase;
+  padding:3px 9px; border-radius:2px; border:1px solid transparent; white-space:nowrap;
+}
+.pill.med{background:var(--med-soft); color:var(--med); border-color:var(--med-line)}
+.pill.game{background:var(--game-soft); color:var(--game); border-color:var(--game-line)}
+.pill.stop{background:var(--stop-soft); color:var(--stop)}
+.pill.ok{background:var(--ok-soft); color:var(--ok)}
+.pill.hold{background:var(--hold-soft); color:var(--hold)}
+
+/* ---------- funnel ---------- */
+.funnel{display:grid; gap:18px}
+.fn-top{
+  display:flex; flex-wrap:wrap; gap:12px; align-items:stretch;
+  background:var(--surface); border:1px solid var(--line); border-radius:4px; padding:18px 20px;
+}
+.fn-top .cell{display:flex; gap:12px; align-items:center}
+.fn-top .big{font-family:var(--mono); font-weight:600; font-size:30px; letter-spacing:-.02em}
+.fn-top .desc{font-size:13px; color:var(--ink-3); max-width:22ch; line-height:1.4}
+.fn-top .arrow{align-self:center; color:var(--rail); font-size:18px}
+.fn-branch{
+  background:var(--surface); border:1px solid var(--line); border-radius:4px; padding:20px;
+  display:grid; gap:14px;
+}
+.fn-branch .bh{display:flex; align-items:center; gap:10px; flex-wrap:wrap}
+.fn-branch .bh .t{font-family:var(--serif); font-weight:600; font-size:17px}
+.steps{display:flex; align-items:flex-end; gap:8px; flex-wrap:wrap}
+.step{display:grid; gap:6px; min-width:64px}
+.step .bar{height:38px; border-radius:2px; display:flex; align-items:center; justify-content:center}
+.step .n{font-family:var(--mono); font-weight:600; font-size:15px; color:#fff}
+.step .cap{font-size:11.5px; color:var(--ink-3); text-align:center; line-height:1.3}
+.chev{align-self:center; color:var(--rail); padding-bottom:20px}
+.outcome{
+  display:flex; gap:10px; align-items:center; flex-wrap:wrap;
+  padding-top:6px; border-top:1px dashed var(--line); font-size:14px; color:var(--ink-2);
+}
+.rank{display:flex; gap:8px; flex-wrap:wrap}
+.rank span{
+  font-family:var(--mono); font-size:11.5px; padding:3px 8px; border-radius:2px;
+  border:1px solid var(--line); background:var(--surface-2); color:var(--ink-2);
+}
+.rank span.hi{border-color:var(--game-line); background:var(--game-soft); color:var(--game); font-weight:600}
+.rank span.first{border-color:var(--med-line); background:var(--med-soft); color:var(--med); font-weight:600}
+
+/* ---------- comparison table ---------- */
+.tblwrap{overflow-x:auto; max-width:100%; border:1px solid var(--line); border-radius:4px; background:var(--surface)}
+table{border-collapse:collapse; width:100%; min-width:720px; font-size:14px}
+th,td{text-align:left; padding:14px 18px; border-bottom:1px solid var(--line); vertical-align:top}
+thead th{
+  font-family:var(--mono); font-size:10.5px; letter-spacing:.11em; text-transform:uppercase;
+  color:var(--ink-3); font-weight:600; background:var(--surface-2); white-space:nowrap;
+}
+thead th.c-med{color:var(--med)} thead th.c-game{color:var(--game)}
+tbody tr:last-child td{border-bottom:none}
+td.rowlbl{
+  font-family:var(--mono); font-size:11px; letter-spacing:.06em; text-transform:uppercase;
+  color:var(--ink-3); white-space:nowrap; width:170px; background:var(--surface-2);
+}
+td.med{border-left:2px solid var(--med-line)}
+td.game{border-left:2px solid var(--game-line)}
+
+/* ---------- 90-day grid ---------- */
+.d90{display:grid; grid-template-columns:158px repeat(3,1fr); gap:0; border:1px solid var(--line); border-radius:4px; overflow:hidden; background:var(--surface)}
+.d90 .hd{
+  padding:13px 16px; background:var(--surface-2); border-bottom:1px solid var(--line);
+  font-family:var(--mono); font-size:10.5px; letter-spacing:.12em; text-transform:uppercase; color:var(--ink-3); font-weight:600;
+}
+.d90 .hd + .hd{border-left:1px solid var(--line)}
+.d90 .rl{
+  padding:18px 16px; border-bottom:1px solid var(--line); background:var(--surface-2);
+  display:flex; flex-direction:column; gap:8px; justify-content:flex-start;
+}
+.d90 .rl .nm{font-family:var(--serif); font-weight:600; font-size:16px}
+.d90 .cl{padding:18px 16px; border-bottom:1px solid var(--line); border-left:1px solid var(--line); font-size:14px}
+.d90 .cl .per{display:none}
+.d90 .cl ul{margin:0; padding-left:16px; display:grid; gap:7px}
+.d90 .cl li{line-height:1.45}
+.d90 .med-row .cl{background:linear-gradient(var(--med-soft),var(--med-soft)) left/2px 100% no-repeat, var(--surface)}
+.d90 .row-last .cl,.d90 .row-last .rl{border-bottom:none}
+.gateline{
+  margin-top:16px; display:flex; gap:14px; align-items:center; flex-wrap:wrap;
+  border:1px solid var(--line-strong); border-radius:4px; padding:14px 18px; background:var(--surface);
+}
+.gateline .glbl{font-family:var(--mono); font-size:10.5px; letter-spacing:.12em; text-transform:uppercase; color:var(--ink-3); font-weight:600}
+.opts{display:flex; gap:8px; flex-wrap:wrap}
+.opt{font-family:var(--mono); font-size:12px; padding:5px 11px; border-radius:2px; border:1px solid var(--line); background:var(--surface-2)}
+.opt.s{border-color:var(--stop); color:var(--stop); background:var(--stop-soft)}
+
+/* ---------- roadmap rail ---------- */
+.road{display:grid; gap:0; border:1px solid var(--line); border-radius:4px; overflow:hidden; background:var(--surface)}
+.road .rrow{display:grid; grid-template-columns:repeat(4,1fr); border-bottom:1px solid var(--line)}
+.road .rrow:last-child{border-bottom:none}
+.road .gate{padding:18px 18px 20px; border-right:1px solid var(--line); position:relative}
+.road .gate:last-child{border-right:none}
+.road .ghead{display:flex; align-items:center; gap:9px; margin-bottom:6px; flex-wrap:wrap}
+.road .mo{display:none}
+.diamond{width:9px; height:9px; transform:rotate(45deg); background:var(--ink-3); flex:0 0 9px}
+.road .rrow.med-row .diamond{background:var(--med)}
+.road .rrow.game-row .diamond{background:var(--game)}
+.road .rrow.dec-row .diamond{background:var(--stop)}
+.road .gt{font-family:var(--mono); font-size:11px; font-weight:600; letter-spacing:.1em; text-transform:uppercase}
+.road .rrow.med-row .gt{color:var(--med)} .road .rrow.game-row .gt{color:var(--game)} .road .rrow.dec-row .gt{color:var(--stop)}
+.road .gtxt{font-size:13.5px; color:var(--ink-2); line-height:1.45}
+.road .rowtag{
+  grid-column:1/-1; padding:9px 18px; background:var(--surface-2); border-bottom:1px solid var(--line);
+  font-family:var(--mono); font-size:10.5px; letter-spacing:.12em; text-transform:uppercase; font-weight:600; color:var(--ink-3);
+}
+.roadscale{display:grid; grid-template-columns:repeat(4,1fr); border-bottom:1px solid var(--line-strong); background:var(--sunken)}
+.roadscale div{
+  padding:10px 18px; border-right:1px solid var(--line); font-family:var(--mono);
+  font-weight:600; font-size:13px; letter-spacing:.04em;
+}
+.roadscale div:last-child{border-right:none}
+
+/* ---------- economics ---------- */
+.econ{display:grid; grid-template-columns:1fr 1fr; gap:20px}
+.formula{
+  background:var(--surface); border:1px solid var(--line); border-radius:4px; padding:20px; box-shadow:var(--shadow);
+}
+.formula .fh{display:flex; align-items:center; gap:10px; margin-bottom:14px}
+.fx{font-family:var(--mono); font-size:13px; line-height:2.0; word-spacing:.02em}
+.fx .m{color:var(--stop)}
+.fx .p{color:var(--ok); font-weight:600}
+.fx .t{color:var(--ink-3)}
+.chain{
+  margin-top:22px; background:var(--surface); border:1px solid var(--line); border-radius:4px; padding:20px;
+}
+.chainflow{display:flex; flex-wrap:wrap; gap:7px; align-items:center; margin-top:12px}
+.chainflow i{font-style:normal; color:var(--rail)}
+.chainflow span{
+  font-family:var(--mono); font-size:12px; padding:4px 9px; border:1px solid var(--line);
+  border-radius:2px; background:var(--surface-2);
+}
+.datawall{margin-top:22px; display:grid; grid-template-columns:1fr; gap:14px}
+.dw-head{display:flex; justify-content:space-between; align-items:flex-end; flex-wrap:wrap; gap:12px}
+.dwgrid{display:grid; grid-template-columns:repeat(auto-fill,minmax(184px,1fr)); gap:6px}
+.dwcell{
+  border:1px solid var(--line); border-radius:2px; padding:9px 11px; background:var(--surface);
+  font-size:12.5px; display:flex; gap:8px; align-items:center; color:var(--ink-2);
+}
+.dwcell .d{width:6px;height:6px;border-radius:50%;background:var(--hold);flex:0 0 6px}
+.dwcell.known{border-color:var(--ok); background:var(--ok-soft); color:var(--ink)}
+.dwcell.known .d{background:var(--ok)}
+.zerobox{
+  display:flex; gap:20px; align-items:center; flex-wrap:wrap;
+  border:1px solid var(--line-strong); border-radius:4px; padding:18px 22px; background:var(--surface); margin-top:20px;
+}
+.zerobox .z{
+  font-family:var(--mono); font-weight:600; font-size:56px; line-height:1; letter-spacing:-.03em;
+  color:var(--stop); border:1px solid var(--line-strong); border-radius:3px;
+  padding:14px 26px; background:var(--sunken);
+}
+.zerobox .zt{font-size:14px; color:var(--ink-2); max-width:52ch}
+
+/* ---------- stop conditions ---------- */
+.stopgrid{display:grid; grid-template-columns:1fr 1fr; gap:20px}
+.stopcol{background:var(--surface); border:1px solid var(--line); border-radius:4px; overflow:hidden}
+.stopcol .sh{padding:15px 20px; border-bottom:1px solid var(--line); display:flex; align-items:center; gap:10px; background:var(--surface-2)}
+.stopcol ul{margin:0; padding:6px 20px 18px; list-style:none; display:grid}
+.stopcol li{padding:13px 0; border-bottom:1px dashed var(--line); display:grid; grid-template-columns:auto 1fr; gap:12px; font-size:14px; line-height:1.5}
+.stopcol li:last-child{border-bottom:none}
+.octa{
+  width:16px;height:16px;flex:0 0 16px;margin-top:3px;background:var(--stop);color:#fff;
+  clip-path:polygon(30% 0,70% 0,100% 30%,100% 70%,70% 100%,30% 100%,0 70%,0 30%);
+}
+.stopcol li b{color:var(--ink)}
+
+/* ---------- approvals ---------- */
+.apgrid{display:grid; grid-template-columns:repeat(2,1fr); gap:10px}
+.ap{
+  display:grid; grid-template-columns:30px 1fr; gap:12px; align-items:start;
+  background:var(--surface); border:1px solid var(--line); border-radius:3px; padding:13px 15px;
+}
+.ap .i{
+  font-family:var(--mono); font-weight:600; font-size:12px; color:var(--ink-3);
+  border:1px solid var(--line); border-radius:2px; text-align:center; padding:2px 0;
+}
+.ap .txt{font-size:14px; line-height:1.45}
+.ap .meta{margin-top:5px; font-size:12px; color:var(--ink-3); font-family:var(--mono)}
+.ap.m{border-left:2px solid var(--med-line)}
+.ap.g{border-left:2px solid var(--game-line)}
+.ap.b{border-left:2px solid var(--line-strong)}
+.notapprove{
+  margin-top:22px; border:1px solid var(--stop); border-radius:4px; overflow:hidden; background:var(--stop-soft);
+}
+.notapprove .nh{padding:14px 20px; border-bottom:1px solid var(--stop); display:flex; gap:10px; align-items:center}
+.notapprove .nh .t{font-family:var(--serif); font-weight:600; font-size:17px; color:var(--stop)}
+.natags{padding:16px 20px; display:flex; flex-wrap:wrap; gap:8px}
+.natags span{
+  font-size:12.5px; padding:5px 10px; border-radius:2px; background:var(--surface);
+  border:1px solid var(--line); color:var(--ink-2);
+}
+
+/* ---------- closing ---------- */
+.closing{padding:52px 28px 64px; max-width:1180px; margin:0 auto}
+.closing .big{font-family:var(--serif); font-size:clamp(20px,2.5vw,26px); font-weight:600; max-width:46ch; letter-spacing:-.01em; line-height:1.36}
+.closing .sub{margin-top:14px; color:var(--ink-2); max-width:64ch}
+.srcs{margin-top:34px; padding-top:20px; border-top:1px solid var(--line); font-size:12.5px; color:var(--ink-3); display:grid; gap:5px}
+
+/* ---------- responsive ---------- */
+@media (max-width:940px){
+  .tracks,.econ,.stopgrid,.apgrid{grid-template-columns:1fr}
+  .stats{grid-template-columns:repeat(2,1fr)}
+  .stat:nth-child(2){border-right:none}
+  .stat:nth-child(1),.stat:nth-child(2){border-bottom:1px solid var(--line)}
+  .sec{grid-template-columns:1fr; padding:44px 22px 48px}
+  .sec-rail{margin-bottom:12px}
+  .sec-rail::after{display:none}
+  .d90{grid-template-columns:1fr}
+  .d90 .hd{display:none}
+  .d90 .hd.show{display:block}
+  .d90 .cl{border-left:none}
+  .road .rrow{grid-template-columns:1fr}
+  .d90 .cl .per{display:block; font-family:var(--mono); font-size:10.5px; font-weight:600; letter-spacing:.12em; text-transform:uppercase; color:var(--ink-3); margin-bottom:9px}
+  .road .mo{display:inline-block; font-family:var(--mono); font-size:10.5px; font-weight:600; letter-spacing:.1em; text-transform:uppercase; color:var(--ink-3); border:1px solid var(--line); border-radius:2px; padding:1px 7px; order:-1}
+  .road .gate{border-right:none; border-bottom:1px solid var(--line)}
+  .roadscale{display:none}
+  .wrap,.mast-inner,.closing{padding-left:22px; padding-right:22px}
+}
+@media (prefers-reduced-motion:no-preference){
+  .track,.formula{transition:border-color .18s ease}
+}
+.track:hover,.formula:hover{border-color:var(--line-strong)}
+</style>
+
+<header class="masthead">
+  <div class="mast-inner">
+    <div class="mast-tag">
+      <span class="eyebrow">SAVA Meta · BU Savrse</span><span class="dot"></span>
+      <span class="eyebrow">Bản trình CEO</span><span class="dot"></span>
+      <span class="eyebrow">21.08.2026</span>
+    </div>
+    <h1>Kế hoạch kinh doanh BU&nbsp;Savrse</h1>
+    <p class="mast-sub">Hai hướng kinh doanh chạy song song ở quy mô có kiểm soát: <b>Y tế B2B</b> và <b>Game âm nhạc B2C</b>. Mỗi khoản chi gắn với một câu hỏi cụ thể, một người chịu trách nhiệm, một cách đo và một điều kiện dừng.</p>
+
+    <div class="stats">
+      <div class="stat zero">
+        <div class="k">Doanh thu ghi nhận</div>
+        <div class="v">0 đ</div>
+        <div class="u">6 tháng đầu 2026</div>
+      </div>
+      <div class="stat">
+        <div class="k">Tổng chi phí BU</div>
+        <div class="v">9.167.003.825 đ</div>
+        <div class="u">6 tháng đầu 2026, tổng gộp</div>
+      </div>
+      <div class="stat neg">
+        <div class="k">Chênh lệch trong kỳ</div>
+        <div class="v">−9.167.003.825 đ</div>
+        <div class="u">Suy trực tiếp từ hai dòng trên</div>
+      </div>
+      <div class="stat">
+        <div class="k">Danh sách nhân sự</div>
+        <div class="v">27 người</div>
+        <div class="u">Theo vai trò, không phải người có thể nhận việc mới</div>
+      </div>
+    </div>
+    <div class="caveat"><span class="bar"></span><span>Bốn con số này là sự thật của kỳ kế toán. <b>Không</b> quy đổi thành số cả năm, <b>không</b> chia theo tháng, <b>không</b> chia đầu người, <b>không</b> tự phân bổ sang Y tế hay Game.</span></div>
+  </div>
+</header>
+
+<section>
+  <div class="sec">
+    <div class="sec-rail"><div class="no">01</div></div>
+    <div>
+      <div class="sec-head">
+        <h2>Savrse bán gì, cho ai, và tiền về bằng đường nào</h2>
+        <p class="lede">Hai hướng dùng hai cách bán, hai bộ chỉ số và hai nhịp đầu tư khác nhau — nên chạy song song được, nhưng vẫn dùng chung nguồn lực kỹ thuật và quản lý sản phẩm.</p>
+      </div>
+
+      <div class="tracks">
+        <article class="track med">
+          <div class="top">
+            <div class="lbl">Hướng 1 · Y tế B2B</div>
+            <h3>Gói mô phỏng đào tạo y khoa</h3>
+            <p class="pitch">Một quy trình hoặc kỹ năng y khoa <b>đủ hẹp</b>, đồng phát triển cùng tổ chức khách hàng và một đối tác có thẩm quyền chuyên môn. Có phạm vi rõ, tiêu chí nghiệm thu, hợp đồng và thanh toán.</p>
+          </div>
+          <dl>
+            <div><dt>Ai mua</dt><dd>Trường y, trung tâm y khoa học thuật, trung tâm mô phỏng, đơn vị đào tạo bệnh viện. Quyết định mua là của một nhóm nhiều vai trò, không phải một người.</dd></div>
+            <div><dt>Tiền về từ</dt><dd>Phí đồng phát triển có trả tiền · phí cấu hình · phí triển khai · mốc bàn giao được nghiệm thu.</dd></div>
+            <div><dt>Nút thắt</dt><dd><span class="pill med">Thương mại</span> — tìm người mua, ngân sách và đường mua sắm.</dd></div>
+            <div><dt>90 ngày</dt><dd>Khóa gói chào bán, dựng đường bán hàng, đưa cơ hội mạnh nhất tới gần một cam kết trả phí.</dd></div>
+            <div><dt>Không bán</dt><dd>Một “nền tảng y tế”. Phạm vi mở. Cam kết hiệu quả lâm sàng.</dd></div>
+          </dl>
+        </article>
+
+        <article class="track game">
+          <div class="top">
+            <div class="lbl">Hướng 2 · Game âm nhạc B2C</div>
+            <h3>Pulse Deflector</h3>
+            <p class="pitch">Game VR hành động theo nhịp nhạc, chơi một mình là đủ, <b>bán một lần</b> ở phiên bản cơ sở. Người chơi đỡ các xung năng lượng lao tới theo nhạc và bẻ quỹ đạo sang mục tiêu mình chọn.</p>
+          </div>
+          <dl>
+            <div><dt>Ai mua</dt><dd>Người chơi VR thích phiên chơi ngắn, kỹ năng vận động và cải thiện điểm số. Quyết định trong vài phút trên trang cửa hàng.</dd></div>
+            <div><dt>Tiền về từ</dt><dd>Bán game trả phí một lần. Gói nội dung trả phí chỉ xét <b>sau</b> khi lõi sản phẩm chứng minh được giá trị.</dd></div>
+            <div><dt>Nút thắt</dt><dd><span class="pill game">Cảm giác chơi</span> — hành động cốt lõi có vui và đáng tin không.</dd></div>
+            <div><dt>90 ngày</dt><dd>Chứng minh hành động cốt lõi, độ tin cậy thao tác, lý do cần VR, động lực chơi lại, gánh nặng tạo nội dung.</dd></div>
+            <div><dt>Không làm</dt><dd>Tăng chi bản quyền nhạc. Mở rộng danh mục bài hát. Chi quảng cáo thu hút người chơi.</dd></div>
+          </dl>
+        </article>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="sec">
+    <div class="sec-rail"><div class="no">02</div></div>
+    <div>
+      <div class="sec-head">
+        <h2>Hai hướng này được chọn từ đâu</h2>
+        <p class="lede">Thị trường được đánh giá trước, năng lực của SAVA đưa vào sau — để tránh chọn ý tưởng chỉ vì công ty đã quen làm nó.</p>
+      </div>
+
+      <div class="funnel">
+        <div class="fn-top">
+          <div class="cell"><div class="big">112</div><div class="desc">hồ sơ cơ hội trong cơ sở dữ liệu</div></div>
+          <div class="arrow">→</div>
+          <div class="cell"><div class="big">96</div><div class="desc">hồ sơ xếp hạng được</div></div>
+          <div class="arrow">+</div>
+          <div class="cell"><div class="big" style="color:var(--ink-3)">16</div><div class="desc">hồ sơ bao trùm, không xếp hạng trực tiếp</div></div>
+        </div>
+
+        <div class="fn-branch">
+          <div class="bh"><span class="pill med">Nhánh doanh nghiệp &amp; tổ chức</span><span class="t">B2B / B2G</span></div>
+          <div class="steps">
+            <div class="step"><div class="bar" style="background:var(--med);opacity:.45;width:104px"><span class="n">65</span></div><div class="cap">rà soát rộng</div></div>
+            <div class="chev">›</div>
+            <div class="step"><div class="bar" style="background:var(--med);opacity:.6;width:84px"><span class="n">12</span></div><div class="cap">danh sách rút gọn</div></div>
+            <div class="chev">›</div>
+            <div class="step"><div class="bar" style="background:var(--med);opacity:.78;width:70px"><span class="n">5</span></div><div class="cap">vòng cuối</div></div>
+            <div class="chev">›</div>
+            <div class="step"><div class="bar" style="background:var(--med);width:64px"><span class="n">3</span></div><div class="cap">phân tích sâu nhất</div></div>
+          </div>
+          <div class="outcome">
+            <span class="eyebrow">Kết quả</span>
+            <div class="rank"><span class="first">Y tế đứng thứ nhất</span><span>So với: kiểm thử điều khiển công nghiệp</span><span>mô phỏng kho</span><span>đồ họa truyền hình</span></div>
+          </div>
+          <p style="font-size:13.5px;color:var(--ink-2);margin-top:2px">Y tế đứng đầu vì <b>cách gia nhập</b>, không vì điểm số: có tín hiệu mua sắm chính thức của tổ chức, có bài toán đào tạo lặp lại, và phần lõi phần mềm có thể tách module để dùng lại giữa nhiều khách hàng.</p>
+        </div>
+
+        <div class="fn-branch">
+          <div class="bh"><span class="pill game">Nhánh người tiêu dùng</span><span class="t">B2C</span></div>
+          <div class="steps">
+            <div class="step"><div class="bar" style="background:var(--game);opacity:.45;width:104px"><span class="n">32</span></div><div class="cap">không gian sản phẩm</div></div>
+            <div class="chev">›</div>
+            <div class="step"><div class="bar" style="background:var(--game);opacity:.6;width:84px"><span class="n">11</span></div><div class="cap">danh sách rút gọn</div></div>
+            <div class="chev">›</div>
+            <div class="step"><div class="bar" style="background:var(--game);opacity:.78;width:70px"><span class="n">5</span></div><div class="cap">vòng cuối</div></div>
+            <div class="chev">›</div>
+            <div class="step"><div class="bar" style="background:var(--game);width:64px"><span class="n">3</span></div><div class="cap">phân tích sâu nhất</div></div>
+          </div>
+          <div class="outcome">
+            <span class="eyebrow">Thứ hạng thị trường</span>
+            <div class="rank"><span>1 · Thể thao nhập vai</span><span class="hi">2 · Âm nhạc → SAVA chọn</span><span>3 · Giải đố không gian</span></div>
+          </div>
+          <p style="font-size:13.5px;color:var(--ink-2);margin-top:2px">SAVA <b>không</b> sửa thứ hạng thị trường. Âm nhạc được ưu tiên vì <b>khoảng cách học hỏi gần nhất</b> với năng lực hiện có (VR, phân tích nhạc, đo lường hành vi). Thể thao đứng số 1 nhưng SAVA chưa có điểm vào cụ thể và rào cản chất lượng tương tác rất cao.</p>
+        </div>
+
+        <div class="caveat"><span class="bar"></span><span>Không cộng 65 và 32 thành “97 cơ hội”. Đây là hai nhánh so sánh khác nhau. Các con số funnel chứng minh quá trình chọn <b>có thể kiểm tra được</b>, không chứng minh quy mô thị trường hay doanh thu tương lai.</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="sec">
+    <div class="sec-rail"><div class="no">03</div></div>
+    <div>
+      <div class="sec-head">
+        <h2>Hai hướng, đặt cạnh nhau</h2>
+      </div>
+      <div class="tblwrap">
+        <table>
+          <thead>
+            <tr><th></th><th class="c-med">Y tế B2B</th><th class="c-game">Game âm nhạc B2C</th></tr>
+          </thead>
+          <tbody>
+            <tr><td class="rowlbl">Ai quyết định mua</td><td class="med">Nhóm nhiều vai trò: người thúc đẩy chuyên môn, người phê duyệt chuyên môn, người quyết định chi tiền, ngân sách, mua sắm, CNTT, an toàn thông tin, pháp chế, người ký</td><td class="game">Chính người chơi, quyết định trong vài phút trên trang cửa hàng</td></tr>
+            <tr><td class="rowlbl">Cách tiếp cận thị trường</td><td class="med">Bán theo tổ chức, có đối tác chuyên môn hỗ trợ: tìm hiểu → đề xuất → hợp đồng → triển khai → nghiệm thu → tham chiếu → khách hàng thứ hai</td><td class="game">Cửa hàng VR; tự phát hành hoặc phối hợp nhà phát hành/nền tảng; người sáng tạo nội dung, cộng đồng, truyền thông</td></tr>
+            <tr><td class="rowlbl">Trạng thái hiện tại</td><td class="med">Đầu tư để gia nhập. Kiểm chứng thương mại trước. <b>Chưa</b> chứng minh khả năng mở rộng</td><td class="game">Kiểm chứng sản phẩm có giới hạn. <b>Chưa</b> được phép sản xuất toàn bộ</td></tr>
+            <tr><td class="rowlbl">Mục tiêu 12 tháng</td><td class="med">Có bằng chứng trả phí trong giới hạn và đủ dữ liệu để quyết định chuẩn hóa</td><td class="game">Có bằng chứng trả phí đầu tiên, nếu các cửa kiểm tra phía trước đều đạt</td></tr>
+            <tr><td class="rowlbl">Phản biện mạnh nhất</td><td class="med">Bẫy dự án tùy biến — nếu phần làm riêng tăng nhanh hơn phần lõi dùng lại, SAVA thành đơn vị triển khai theo dự án, doanh thu gắn chặt với số người</td><td class="game">Nguy cơ bị coi là bản sao — Beat Saber và Synth Riders vừa chứng minh nhu cầu, vừa đặt chuẩn rất cao và tạo áp lực so sánh tức thì</td></tr>
+            <tr><td class="rowlbl">CEO phê duyệt gì</td><td class="med">Thực thi thương mại có giới hạn. <b>Không</b> phê duyệt nền tảng y tế quy mô lớn</td><td class="game">Pulse là ưu tiên, Counterbeat là phương án thách thức, Phase Tether tạm giữ. <b>Không</b> phê duyệt sản xuất toàn bộ</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="sec">
+    <div class="sec-rail"><div class="no">04</div></div>
+    <div>
+      <div class="sec-head">
+        <h2>90 ngày đầu tạo ra cái gì</h2>
+        <p class="lede">Y tế dùng 90 ngày để tạo tiến triển thương mại trong các tổ chức thật. Game dùng 90 ngày để tạo bằng chứng sản phẩm đủ mạnh cho một quyết định. Không hướng nào được dùng khối lượng hoạt động thay cho bằng chứng.</p>
+      </div>
+
+      <div class="d90">
+        <div class="hd show">Hướng</div>
+        <div class="hd">0 – 30 ngày</div>
+        <div class="hd">31 – 60 ngày</div>
+        <div class="hd">61 – 90 ngày</div>
+
+        <div class="rl"><span class="pill med">Y tế B2B</span><span class="nm">Cỗ máy bán hàng tối thiểu</span></div>
+        <div class="cl"><span class="per">0 – 30 ngày</span><ul>
+          <li>Khóa gói chào bán một trang và tiêu chí chọn quy trình y khoa</li>
+          <li>Danh sách tổ chức mục tiêu, có lý do cho từng cái tên</li>
+          <li>CRM đúng trường dữ liệu; bắt đầu tiếp cận thật</li>
+          <li>Tiêu chí sàng lọc đối tác chuyên môn</li>
+        </ul></div>
+        <div class="cl"><span class="per">31 – 60 ngày</span><ul>
+          <li>Chạy các buổi tìm hiểu nhu cầu</li>
+          <li>Lập bản đồ người mua, ngân sách, quy trình mua sắm, yêu cầu CNTT và bảo mật</li>
+          <li>Chốt vai trò đối tác chuyên môn</li>
+          <li>Gửi đề xuất thương mại có trả phí ngay khi cơ hội đủ điều kiện</li>
+        </ul></div>
+        <div class="cl"><span class="per">61 – 90 ngày</span><ul>
+          <li>Dồn lực vào <b>một</b> cơ hội mạnh nhất, không dàn đều</li>
+          <li>Hoàn chỉnh đề xuất, phạm vi công việc, logic nghiệm thu</li>
+          <li>Nếu không tiến được: chỉ ra chính xác vì sao — vấn đề, người mua, ngân sách, thời điểm, đối tác hay uy tín</li>
+        </ul></div>
+
+        <div class="rl row-last"><span class="pill game">Game âm nhạc</span><span class="nm">Bằng chứng quyết định</span></div>
+        <div class="cl row-last"><span class="per">0 – 30 ngày</span><ul>
+          <li>Khóa cách truyền đạt ý tưởng và các điều kiện được coi là thất bại</li>
+          <li>Đo đồng bộ âm thanh và độ trễ thao tác trên thiết bị mục tiêu</li>
+          <li>Dựng bản khối xám Pulse Deflector với nhạc an toàn bản quyền</li>
+        </ul></div>
+        <div class="cl row-last"><span class="per">31 – 60 ngày</span><ul>
+          <li>Chơi thử có kiểm soát, lặp lại</li>
+          <li>So với một phiên bản đối chứng điều khiển đơn giản — đây là cách kiểm chứng lý do cần VR</li>
+          <li>Quan sát hành vi <b>tự nguyện chơi lại</b>; ghi công sức tạo nội dung</li>
+        </ul></div>
+        <div class="cl row-last"><span class="per">61 – 90 ngày</span><ul>
+          <li>Tổng hợp bằng chứng: vui, đáng tin, khác biệt, cần VR, chơi lại, gánh nặng nội dung</li>
+          <li><b>Một</b> vòng thiết kế lại có trọng tâm nếu vấn đề xử lý được</li>
+          <li>Nếu hành động cốt lõi thất bại nhất quán: dừng và đóng băng mọi chi phí phía sau</li>
+        </ul></div>
+      </div>
+
+      <div class="gateline">
+        <span class="glbl">Rà soát 90 ngày phải ra quyết định</span>
+        <div class="opts">
+          <span class="opt">Tiếp tục</span>
+          <span class="opt">Thu hẹp phân khúc / gói chào bán</span>
+          <span class="opt s">Dừng</span>
+        </div>
+        <span style="font-size:13px;color:var(--ink-3)">Không tự động gia hạn thêm 90 ngày giống hệt nếu bằng chứng không tăng.</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="sec">
+    <div class="sec-rail"><div class="no">05</div></div>
+    <div>
+      <div class="sec-head">
+        <h2>Lộ trình là chuỗi cửa quyết định, không phải lịch cam kết</h2>
+        <p class="lede">Mỗi mốc mô tả một <b>trạng thái bằng chứng</b> cần đạt và một <b>quyết định</b> được mở ra khi đạt. Đây là thời hạn buộc ban lãnh đạo phải xem xét, không phải lời hứa rằng kết quả sẽ xuất hiện.</p>
+      </div>
+
+      <div class="road">
+        <div class="roadscale">
+          <div>6 tháng</div><div>12 tháng</div><div>24 tháng</div><div>36 tháng</div>
+        </div>
+
+        <div class="rowtag">Y tế B2B</div>
+        <div class="rrow med-row">
+          <div class="gate"><div class="ghead"><span class="mo">6 tháng</span><span class="diamond"></span><span class="gt">Bằng chứng trả phí</span></div><p class="gtxt">Xem xét khách hàng trả tiền đầu tiên. Có dữ liệu thật về người mua, mua sắm, triển khai và nghiệm thu.</p></div>
+          <div class="gate"><div class="ghead"><span class="mo">12 tháng</span><span class="diamond"></span><span class="gt">Khả năng lặp lại</span></div><p class="gtxt">Bằng chứng có lặp lại ngoài một dự án tùy biến không. Đo tỷ lệ tái sử dụng và thời gian hoàn vốn.</p></div>
+          <div class="gate"><div class="ghead"><span class="mo">24 tháng</span><span class="diamond"></span><span class="gt">Giải pháp lặp lại</span></div><p class="gtxt">Chỉ mở rộng khi bán hàng và triển khai đã lặp lại được và con đường tới phần đóng góp dương đứng vững.</p></div>
+          <div class="gate"><div class="ghead"><span class="mo">36 tháng</span><span class="diamond"></span><span class="gt">Mở rộng chọn lọc</span></div><p class="gtxt">Mở rộng tổ chức, kênh hoặc danh mục module — theo hiệu quả kinh tế, không theo tham vọng.</p></div>
+        </div>
+
+        <div class="rowtag">Game âm nhạc B2C</div>
+        <div class="rrow game-row">
+          <div class="gate"><div class="ghead"><span class="mo">6 tháng</span><span class="diamond"></span><span class="gt">Bản chơi thử</span></div><p class="gtxt">Từ bản thử nghiệm cốt lõi tới bản chơi thử ngắn. Sẵn sàng cho bản mẫu gần chất lượng thật chỉ khi cửa kiểm tra đạt.</p></div>
+          <div class="gate"><div class="ghead"><span class="mo">12 tháng</span><span class="diamond"></span><span class="gt">Bằng chứng trả phí</span></div><p class="gtxt">Chỉ phát triển thương mại nếu sản phẩm, giá, tuyến phân phối, bản quyền và năng lực đội ngũ đều ủng hộ.</p></div>
+          <div class="gate"><div class="ghead"><span class="mo">24 tháng</span><span class="diamond"></span><span class="gt">Doanh thu lặp lại</span></div><p class="gtxt">Chứng minh doanh thu không chỉ là một đợt tăng vọt lúc ra mắt rồi tắt. Hiểu rõ vòng đời và chi phí nội dung.</p></div>
+          <div class="gate"><div class="ghead"><span class="mo">36 tháng</span><span class="diamond"></span><span class="gt">Con đường bền vững</span></div><p class="gtxt">Có lập luận kinh tế đánh giá được thì mở rộng nền tảng, nội dung hoặc dòng sản phẩm. Không thì thu hẹp.</p></div>
+        </div>
+
+        <div class="rowtag">Quyết định của ban lãnh đạo</div>
+        <div class="rrow dec-row">
+          <div class="gate"><div class="ghead"><span class="mo">6 tháng</span><span class="diamond"></span><span class="gt">Cấp gói tiếp · thu hẹp · dừng</span></div><p class="gtxt">Các hướng phụ không được dùng để che kết quả yếu của hai hướng chính.</p></div>
+          <div class="gate"><div class="ghead"><span class="mo">12 tháng</span><span class="diamond"></span><span class="gt">Chuẩn hóa có điều kiện · dừng</span></div><p class="gtxt">Thời điểm quyết định danh mục: cấp vốn tiếp, chuyển hướng, hay dừng.</p></div>
+          <div class="gate"><div class="ghead"><span class="mo">24 tháng</span><span class="diamond"></span><span class="gt">Chỉ mở rộng khi kinh tế đứng vững</span></div><p class="gtxt">Chỉ có ý nghĩa nếu các mốc trước đã đạt.</p></div>
+          <div class="gate"><div class="ghead"><span class="mo">36 tháng</span><span class="diamond"></span><span class="gt">Duy trì · mở rộng · thu hồi · chuyển hướng</span></div><p class="gtxt">Chỉ có ý nghĩa nếu đã được chứng minh ở các mốc trước.</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="sec">
+    <div class="sec-rail"><div class="no">06</div></div>
+    <div>
+      <div class="sec-head">
+        <h2>Tiền vào ở đâu, mất đi ở đâu</h2>
+        <p class="lede">Kế hoạch không dựng một báo cáo kết quả kinh doanh ba năm khi phần lớn biến số chưa có dữ liệu thực tế của SAVA. Điền các ô trống bằng số bình quân ngành sẽ cho nhiều chữ số hơn nhưng ít bằng chứng hơn.</p>
+      </div>
+
+      <div class="econ">
+        <div class="formula">
+          <div class="fh"><span class="pill med">Y tế B2B</span><span class="eyebrow">Phần đóng góp</span></div>
+          <div class="fx">
+            Giá bán<br>
+            <span class="m">−</span> chi phí triển khai<br>
+            <span class="m">−</span> chi phí đối tác<br>
+            <span class="m">−</span> chi phí hỗ trợ<br>
+            <span class="m">−</span> chi phí tùy biến<br>
+            <span class="m">−</span> chi phí bán hàng<br>
+            <span class="t">━━━━━━━━━━━━━</span><br>
+            <span class="p">= phần đóng góp</span>
+          </div>
+          <p style="margin-top:14px;font-size:13.5px;color:var(--ink-2)">Ba câu hỏi tiếp theo quyết định đây có phải một hoạt động kinh doanh: phần nào <b>tái sử dụng được</b>, có <b>lặp lại</b> được không, và <b>thời gian hoàn vốn</b> ra sao.</p>
+        </div>
+
+        <div class="formula">
+          <div class="fh"><span class="pill game">Game âm nhạc B2C</span><span class="eyebrow">Phần đóng góp ròng</span></div>
+          <div class="fx">
+            Giá thực nhận × số bản bán<br>
+            <span class="m">−</span> phí nền tảng<br>
+            <span class="m">−</span> phần chia nhà phát hành<br>
+            <span class="m">−</span> hoàn tiền<br>
+            <span class="m">−</span> bản quyền và nội dung<br>
+            <span class="m">−</span> chi phí thu hút người chơi<br>
+            <span class="m">−</span> sản xuất và hỗ trợ<br>
+            <span class="t">━━━━━━━━━━━━━</span><br>
+            <span class="p">= phần đóng góp ròng</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="chain">
+        <span class="eyebrow">Chỗ tiền có thể mất đi — mỗi mũi tên là một bước phải đo bằng dữ liệu thật</span>
+        <div class="chainflow">
+          <span>Giá niêm yết</span><i>→</i><span>Giá thực nhận</span><i>→</i><span>Mức sẵn sàng chi trả</span><i>→</i><span>Tỷ lệ chuyển đổi</span><i>→</i><span>Số bản bán</span><i>→</i><span>Doanh thu gộp</span><i>→</i><span>Tiền thực nhận</span><i>→</i><span>Phần đóng góp</span><i>→</i><span>Thời gian hoàn vốn</span>
+        </div>
+        <p style="margin-top:12px;font-size:13.5px;color:var(--ink-2)">Nhầm lẫn giữa các khái niệm này là nguyên nhân phổ biến nhất của những mô hình tài chính sai. Và <b>bằng chứng trả phí đầu tiên</b> vẫn chưa phải <b>khả năng lặp lại</b>.</p>
+      </div>
+
+      <div class="datawall">
+        <div class="dw-head">
+          <span class="eyebrow">16 biến số điều khiển kết quả — trạng thái hôm nay</span>
+          <span style="font-size:12.5px;color:var(--ink-3)"><span class="num" style="color:var(--stop);font-weight:600">16 / 16</span> chưa có dữ liệu thực tế của SAVA</span>
+        </div>
+        <div class="dwgrid">
+          <div class="dwcell"><span class="d"></span>Giá bán &amp; giá trị hợp đồng Y tế</div>
+          <div class="dwcell"><span class="d"></span>Tỷ lệ chuyển đổi Y tế</div>
+          <div class="dwcell"><span class="d"></span>Chu kỳ bán hàng &amp; mua sắm</div>
+          <div class="dwcell"><span class="d"></span>Hiệu quả kinh tế của đối tác</div>
+          <div class="dwcell"><span class="d"></span>Tỷ lệ tái sử dụng &amp; tùy biến</div>
+          <div class="dwcell"><span class="d"></span>Gánh nặng hỗ trợ Y tế</div>
+          <div class="dwcell"><span class="d"></span>Thời điểm dòng tiền Y tế</div>
+          <div class="dwcell"><span class="d"></span>Mức sẵn sàng chi trả của người chơi</div>
+          <div class="dwcell"><span class="d"></span>Giá thực nhận</div>
+          <div class="dwcell"><span class="d"></span>Số bản bán &amp; tỷ lệ chuyển đổi</div>
+          <div class="dwcell"><span class="d"></span>Chi phí thu hút một người chơi</div>
+          <div class="dwcell"><span class="d"></span>Chi phí bản quyền âm nhạc</div>
+          <div class="dwcell"><span class="d"></span>Công sức tạo nội dung</div>
+          <div class="dwcell"><span class="d"></span>Điều khoản tuyến phân phối</div>
+          <div class="dwcell"><span class="d"></span>Năng lực &amp; chi phí đầy đủ theo vai trò</div>
+          <div class="dwcell"><span class="d"></span>Mức vốn &amp; dòng tiền theo gói</div>
+        </div>
+        <p style="font-size:13px;color:var(--ink-3)">Mỗi ô là <b>một việc phải làm</b>, có người chịu trách nhiệm và có thời điểm phải có kết quả — không phải một ô để điền số bình quân ngành.</p>
+      </div>
+
+      <div class="zerobox">
+        <div class="z">0</div>
+        <div class="zt"><b>Số giả định định lượng mới mà kế hoạch này tạo ra.</b> Không có dự báo doanh thu, giá bán Y tế, số lượng khách hàng, tỷ lệ chuyển đổi, số bản game bán ra, ngân sách marketing hay tỷ suất hoàn vốn. Dải giá thử nghiệm là giả định có giá trị số duy nhất, và nó được giữ nguyên như đã có.</div>
+      </div>
+
+      <div class="gateline" style="margin-top:20px">
+        <span class="glbl">Cấp vốn theo gói công việc · 4 trạng thái</span>
+        <div class="opts">
+          <span class="opt">Nền tảng</span>
+          <span class="opt">Kiểm chứng · tối đa 90 ngày, không tự động gia hạn</span>
+          <span class="opt">Đã cam kết</span>
+          <span class="opt">Mở rộng có điều kiện</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="sec">
+    <div class="sec-rail"><div class="no">07</div></div>
+    <div>
+      <div class="sec-head">
+        <h2>Khi nào dừng</h2>
+        <p class="lede">Không có điều kiện dừng thì việc kiểm chứng không có giá trị quản trị. Một hướng không được giữ lại chỉ vì đã tiêu tiền vào nó.</p>
+      </div>
+
+      <div class="stopgrid">
+        <div class="stopcol">
+          <div class="sh"><span class="pill med">Y tế B2B</span></div>
+          <ul>
+            <li><span class="octa"></span><span><b>Sau 6 tháng không có đường tới khách hàng trả tiền</b> → không tăng năng lực phát triển theo cùng cách làm; rà soát và quyết định thu hẹp, đổi cách tiếp cận hoặc dừng. Mặc định không gia hạn.</span></li>
+            <li><span class="octa"></span><span><b>Sau 12 tháng chưa lặp lại được ngoài một dự án tùy biến</b> → không được gọi là sản phẩm chuẩn hóa và không được cấp vốn mở rộng.</span></li>
+            <li><span class="octa"></span><span><b>Thời gian hoàn vốn vượt 12 tháng</b> → mở rộng không được tự động phê duyệt. Hoặc kinh tế cải thiện, hoặc luận điểm đầu tư phải đổi.</span></li>
+            <li><span class="octa"></span><span><b>Không có đối tác đủ thẩm quyền cho quy trình đã chọn</b> → không bán module đó như sản phẩm mang tính thẩm quyền chuyên môn.</span></li>
+            <li><span class="octa"></span><span><b>Không định nghĩa được tiêu chí nghiệm thu</b> → không ký hợp đồng có phạm vi mở.</span></li>
+          </ul>
+        </div>
+
+        <div class="stopcol">
+          <div class="sh"><span class="pill game">Game âm nhạc B2C</span></div>
+          <ul>
+            <li><span class="octa"></span><span><b>Người chơi vẫn xem Pulse như bản yếu hơn của game nhịp điệu hiện có</b> sau một vòng sửa tập trung → dừng hoặc đổi ý tưởng trước khi đầu tư thêm vào nội dung, bản quyền, marketing.</span></li>
+            <li><span class="octa"></span><span><b>Người chơi không phân biệt được lỗi của mình với lỗi hệ thống</b> → cơ chế không tạo được cảm giác làm chủ kỹ năng, không đưa vào sản xuất.</span></li>
+            <li><span class="octa"></span><span><b>Phiên bản đối chứng đơn giản hóa giữ được giá trị tương đương</b> → lý do cần VR không đứng vững; thiết kế lại hoặc hạ ưu tiên.</span></li>
+            <li><span class="octa"></span><span><b>Không có hành vi tự nguyện chơi lại</b> vì lý do kỹ năng hoặc hệ thống → luận điểm sản phẩm thất bại.</span></li>
+            <li><span class="octa"></span><span><b>Chơi lại chỉ tồn tại khi liên tục thêm bài hát mới</b> → giới hạn danh mục nhạc và dừng luận điểm mở rộng trước khi cam kết bản quyền đáng kể.</span></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="gateline" style="margin-top:20px;border-color:var(--stop)">
+        <span class="glbl" style="color:var(--stop)">Khi một điều kiện dừng xuất hiện dai dẳng</span>
+        <span style="font-size:14px;color:var(--ink-2)">Mọi khoản chi phía sau về sản xuất, bản quyền, cửa hàng và quảng cáo đều bị chặn. Việc dừng một hướng <b>không</b> tự động kích hoạt lại Music World và <b>không</b> làm thay đổi chiến lược của hướng còn lại.</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="sec">
+    <div class="sec-rail"><div class="no">08</div></div>
+    <div>
+      <div class="sec-head">
+        <h2>14 nội dung xin CEO phê duyệt</h2>
+        <p class="lede">Phê duyệt định hướng kinh doanh, cách vận hành, trình tự kiểm chứng, người chịu trách nhiệm và các giới hạn thời gian — không vượt quá mức bằng chứng hiện có.</p>
+      </div>
+
+      <div class="apgrid">
+        <div class="ap b"><div class="i">1</div><div><div class="txt">Tập trung hai hướng: Y tế B2B và Game âm nhạc B2C</div><div class="meta">CEO &amp; Người phụ trách BU · rà soát mốc 90 ngày</div></div></div>
+        <div class="ap m"><div class="i">2</div><div><div class="txt">Y tế là ưu tiên thương mại hóa tổ chức trong ngắn hạn</div><div class="meta">BU &amp; Phát triển kinh doanh · tối đa 6 tháng</div></div></div>
+        <div class="ap m"><div class="i">3</div><div><div class="txt">Gói chào bán Y tế đầu tiên là mô phỏng đào tạo cho một quy trình hẹp</div><div class="meta">Sản phẩm &amp; Phát triển kinh doanh</div></div></div>
+        <div class="ap m"><div class="i">4</div><div><div class="txt">Bán theo tổ chức, có đối tác chuyên môn hỗ trợ</div><div class="meta">Phát triển kinh doanh &amp; Đối tác · 90 ngày</div></div></div>
+        <div class="ap g"><div class="i">5</div><div><div class="txt">Pulse Deflector là sản phẩm và bản thử nghiệm ưu tiên</div><div class="meta">Sản phẩm, Thiết kế game, Kỹ thuật · cửa 90 ngày</div></div></div>
+        <div class="ap g"><div class="i">6</div><div><div class="txt">Counterbeat giữ vai trò phương án thách thức</div><div class="meta">Chỉ mở một lát cắt rất nhỏ khi được biện minh</div></div></div>
+        <div class="ap g"><div class="i">7</div><div><div class="txt">Phase Tether tạm giữ, không mở đội song song</div><div class="meta">Sản phẩm · chỉ mở lại theo điều kiện cụ thể</div></div></div>
+        <div class="ap b"><div class="i">8</div><div><div class="txt">Kế hoạch triển khai tích hợp 90 ngày cho toàn BU</div><div class="meta">Rà soát mốc 30 / 60 / 90 ngày</div></div></div>
+        <div class="ap b"><div class="i">9</div><div><div class="txt">Lộ trình theo giai đoạn cho game, bậc thang chuẩn hóa cho Y tế</div><div class="meta">Chỉ mở thêm phạm vi tại từng cửa kiểm tra</div></div></div>
+        <div class="ap b"><div class="i">10</div><div><div class="txt">Mô hình trách nhiệm theo chức năng</div><div class="meta">Không suy ra số nhân sự khả dụng từ danh sách 27 người</div></div></div>
+        <div class="ap b"><div class="i">11</div><div><div class="txt">Cấp vốn theo từng gói công việc</div><div class="meta">Tài chính &amp; BU · tại mỗi lần giải ngân</div></div></div>
+        <div class="ap b"><div class="i">12</div><div><div class="txt">Bộ chỉ số quản trị và nhịp họp điều hành</div><div class="meta">Rà soát tuần, tháng, 90 ngày</div></div></div>
+        <div class="ap b"><div class="i">13</div><div><div class="txt">Music World độc lập tiếp tục tạm dừng</div><div class="meta">Chỉ tái sử dụng tài sản sau khi kiểm tra đầy đủ</div></div></div>
+        <div class="ap b"><div class="i">14</div><div><div class="txt">Giới hạn với tự động mở rộng, tuyển dụng, mua bản quyền và chi quảng cáo</div><div class="meta">Mọi cam kết lớn phía sau phải quay lại xin phê duyệt</div></div></div>
+      </div>
+
+      <div class="notapprove">
+        <div class="nh"><span class="octa"></span><span class="t">Những gì CEO chưa được đề nghị phê duyệt</span></div>
+        <div class="natags">
+          <span>Nền tảng y tế đầy đủ</span>
+          <span>Đội Y tế cố định quy mô lớn</span>
+          <span>Một mức giá bán Y tế cụ thể</span>
+          <span>Phát triển toàn bộ game</span>
+          <span>Giá phát hành cuối cùng</span>
+          <span>Danh mục nhạc bản quyền lớn</span>
+          <span>Ngân sách quảng cáo lớn</span>
+          <span>Tuyển dụng dài hạn</span>
+          <span>Tái cơ cấu tổ chức lớn</span>
+          <span>Khóa cứng một nền tảng phân phối</span>
+          <span>Khởi động lại Music World</span>
+          <span>Mở rộng bất kỳ hướng phụ nào</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="closing">
+    <p class="big">Phê duyệt không phải một lời bảo đảm thành công. Đó là quyền được kiểm chứng hai luận điểm kinh doanh bằng hoạt động thương mại và phát triển sản phẩm thật, kèm điều kiện dừng rõ ràng.</p>
+    <p class="sub">Nếu một hướng không đạt điều kiện trong giới hạn thời gian đã đặt, quyền dừng phải được sử dụng. Nếu cả hai đạt, khi đó Ban Lãnh đạo mới quyết định thứ tự ưu tiên, mức vốn và năng lực — dựa trên dữ liệu mới, không dựa trên kế hoạch này.</p>
+    <div class="srcs">
+      <div>Nguồn số liệu nội bộ: bảng dữ liệu Savrse, số liệu tài chính 6 tháng đầu 2026, danh sách nhân sự theo vai trò.</div>
+      <div>Bằng chứng bên ngoài dùng làm bối cảnh: tín hiệu mua sắm công Hoa Kỳ cho mô phỏng phẫu thuật VR (01/2025); giá niêm yết chính thức của Beat Saber, Synth Riders, GOLF+, Racket Club, Puzzling Places, Maestro; thông báo chính sách nền tảng của Beat Saber (06/2025 và 02/2026); thông báo đóng dịch vụ Rec Room (30/03/2026).</div>
+      <div>Kế hoạch kinh doanh BU Savrse · SAVA Meta · 21 tháng 8 năm 2026</div>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
